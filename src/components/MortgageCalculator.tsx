@@ -23,7 +23,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-import { calculatePriceTable, CalculationResult } from "@/lib/calculator";
+import { calculatePriceTable, calculateSACTable, CalculationResult } from "@/lib/calculator";
 import { motion } from "motion/react"
 const schema = z.object({
     amount: z.number().min(1, "O valor deve ser maior que 0"),
@@ -33,7 +33,17 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>;
 
-export function MortgageCalculator() {
+interface MortgageCalculatorProps {
+    title?: string;
+    description?: string;
+    calculationType?: 'price' | 'sac';
+}
+
+export function MortgageCalculator({
+    title = "Simulador de Financiamento",
+    description = "Calcule as parcelas do seu imóvel pela Tabela Price.",
+    calculationType = 'price'
+}: MortgageCalculatorProps) {
     const [result, setResult] = useState<CalculationResult | null>(null);
     const [showSchedule, setShowSchedule] = useState(false);
 
@@ -52,7 +62,14 @@ export function MortgageCalculator() {
 
     const onSubmit = (data: FormData) => {
         const months = data.years * 12;
-        const calc = calculatePriceTable(data.amount, data.rate, months);
+        let calc: CalculationResult;
+
+        if (calculationType === 'sac') {
+            calc = calculateSACTable(data.amount, data.rate, months);
+        } else {
+            calc = calculatePriceTable(data.amount, data.rate, months);
+        }
+
         setResult(calc);
         setShowSchedule(false);
     };
@@ -71,10 +88,10 @@ export function MortgageCalculator() {
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <Calculator className="w-5 h-5" />
-                            Simulador de Financiamento
+                            {title}
                         </CardTitle>
                         <CardDescription>
-                            Calcule as parcelas do seu imóvel pela Tabela Price.
+                            {description}
                         </CardDescription>
                     </CardHeader>
                     <form onSubmit={handleSubmit(onSubmit)}>
@@ -148,7 +165,7 @@ export function MortgageCalculator() {
                             </CardHeader>
                             <CardContent className="space-y-6">
                                 <div className="space-y-1">
-                                    <p className="text-sm text-muted-foreground">Valor da Parcela</p>
+                                    <p className="text-sm text-muted-foreground">{calculationType === 'sac' ? 'Primeira Parcela' : 'Valor da Parcela'}</p>
                                     <p className="text-3xl font-bold text-primary">
                                         {formatCurrency(result.monthlyPayment)}
                                     </p>
