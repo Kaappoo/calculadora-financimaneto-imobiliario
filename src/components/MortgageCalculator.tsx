@@ -104,8 +104,7 @@ export function MortgageCalculator({
                                         id="amount"
                                         type="number"
                                         className="pl-9"
-                                        placeholder="200000"
-                                        {...register("amount")}
+                                        {...register("amount", { valueAsNumber: true })}
                                     />
                                 </div>
                                 {errors.amount && (
@@ -122,8 +121,7 @@ export function MortgageCalculator({
                                         type="number"
                                         step="0.01"
                                         className="pl-9"
-                                        placeholder="10"
-                                        {...register("rate")}
+                                        {...register("rate", { valueAsNumber: true })}
                                     />
                                 </div>
                                 {errors.rate && (
@@ -139,8 +137,7 @@ export function MortgageCalculator({
                                         id="years"
                                         type="number"
                                         className="pl-9"
-                                        placeholder="20"
-                                        {...register("years")}
+                                        {...register("years", { valueAsNumber: true })}
                                     />
                                 </div>
                                 {errors.years && (

@@ -7,7 +7,6 @@ import { fileURLToPath, URL } from 'url'
 
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
-import contentCollections from '@content-collections/vite'
 
 const config = defineConfig({
   resolve: {
@@ -18,8 +17,6 @@ const config = defineConfig({
   plugins: [
     devtools(),
     nitro(),
-    contentCollections(),
-    // this is the plugin that enables path aliases
     viteTsConfigPaths({
       projects: ['./tsconfig.json'],
     }),
